@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Manager (REST API)</title>
+    <style>
+        :root {
+            --primary: #2C3E50;
+            --secondary: #2980B9;
+            --accent: #3498DB;
+            --bg: #ecf0f1;
+            --white: #ffffff;
+            --text: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        h1 {
+            text-align: center;
+            padding: 30px 0;
+            background-color: var(--primary);
+            color: var(--white);
+            margin-bottom: 0;
+        }
+
+        form, table {
+            margin: 20px auto;
+            width: 95%;
+            max-width: 900px;
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: var(--secondary);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: var(--accent);
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .actions button {
+            margin-right: 6px;
+            font-size: 14px;
+            padding: 5px 10px;
+        }
+
+        #formatSelector,
+        #requestFormatSelector {
+            width: 100%;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 10px;
+            margin-top: 12px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        @media (min-width: 768px) {
+            #formatSelector,
+            #requestFormatSelector,
+            #searchInput {
+                width: auto;
+                display: inline-block;
+                margin-right: 15px;
+            }
+        }
+
+        .toolbar {
+            max-width: 900px;
+            margin: 0 auto 20px;
+            padding: 0 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .toolbar label {
+            margin: 0 5px 0 0;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📚 Book Manager (RESTful)</h1>
+
+<form id="bookForm">
+    <input type="hidden" id="bookId">
+    <label>Title:</label>
+    <input type="text" id="title" required pattern=".{1,100}" title="Title is required (1–100 characters)" />
+
+
+
+    
+    <label>Author:</label>
+    <input type="text" id="author" required pattern=".{1,100}" title="Author name is required (1–100 characters)" />
+
+
+    
+    <label>Date:</label>
+    <input type="text" id="date" required pattern="\d{4}" title="Enter year in YYYY format, e.g., 2023" />
+
+
+    
+    <label>Genres:</label>
+    <input type="text" id="genres" required pattern=".{1,200}" title="Genres are required (1–200 characters)" />
+
+
+    
+    <label>Characters:</label>
+    <textarea id="characters" rows="2" minlength="10" maxlength="500" required
+    title="Characters are required (10–500 characters)">
+</textarea>
+
+
+    
+    <label>Synopsis:</label>
+    <textarea id="synopsis" rows="3" minlength="20" maxlength="1000" required
+    title="Synopsis is required (20–1000 characters)">
+</textarea>
+
+    <label>Request Format:</label>
+    <select id="requestFormatSelector">
+        <option value="json">JSON</option>
+        <option value="xml">XML</option>
+        <option value="text">TEXT</option>
+    </select>
+
+    <button type="submit">Add Book</button>
+</form>
+
+<div class="toolbar">
+    <label>Response Format:</label>
+    <select id="formatSelector">
+        <option value="json">JSON</option>
+        <option value="xml">XML</option>
+        <option value="text">TEXT</option>
+    </select>
+
+    <input type="text" id="searchInput" placeholder="🔍 Search by ID or Title">
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th><th>Title</th><th>Author</th><th>Date</th><th>Genres</th><th>Characters</th><th>Synopsis</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody id="bookTableBody"></tbody>
+</table>
+
+<script src="app.js"></script>
+</body>
+</html>
